@@ -5,8 +5,8 @@ import android.provider.Settings
 import android.view.Surface
 
 /**
- * Optional: switch the phone's own auto-rotate with the drive, so it is on while driving and back
- * to upright portrait afterwards. Needs Android's "Modify system settings" permission.
+ * Optional: switch the phone's own auto-rotate with recording, so it is on while driving and back
+ * to upright portrait once recording stops. Needs Android's "Modify system settings" permission.
  */
 object AutoRotate {
     fun allowed(ctx: Context): Boolean = Settings.System.canWrite(ctx)
@@ -16,7 +16,7 @@ object AutoRotate {
         if (mode == "drive") set(ctx, true)
     }
 
-    /** The drive was detected as over: auto-rotate off, screen upright. */
+    /** Recording stopped (by hand or at the detected end of a drive): auto-rotate off, screen upright. */
     fun onDriveEnd(ctx: Context, mode: String) {
         if (mode == "drive" || mode == "end") set(ctx, false)
     }

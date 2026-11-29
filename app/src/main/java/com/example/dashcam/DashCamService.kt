@@ -481,6 +481,9 @@ class DashCamService : Service(), CameraPipeline.Listener,
     fun stopRecording(reason: String? = null) {
         if (!recording) return
         EventLog.log("Rec", "stop" + (reason?.let { " ($it)" } ?: ""))
+        // Recording stopped (by hand or at the end of a drive): auto-rotate off if chosen. Not for an
+        // app update, which only pauses the drive.
+        if (reason?.endsWith("app update") != true) AutoRotate.onDriveEnd(this, settings.autoRotateMode)
         stopReason = reason
         ui.removeCallbacks(autoStopCheck)
         driveEnd?.stop(); driveEnd = null
@@ -569,7 +572,6 @@ class DashCamService : Service(), CameraPipeline.Listener,
         toast = "Drive ended ($reason) — recording stopped"
         notifyAutoStopped(reason)
         stopRecording("drive ended: $reason")
-        AutoRotate.onDriveEnd(this, settings.autoRotateMode)
     }
 
     private fun notifyAutoStopped(reason: String) {
@@ -776,7 +778,6 @@ class DashCamService : Service(), CameraPipeline.Listener,
             val why = m.optString("why").ifEmpty { "stopped on the main phone" }
             toast = "Main phone stopped recording ($why)"
             stopRecording("main phone: $why")
-            if (why.startsWith("drive ended")) AutoRotate.onDriveEnd(this, settings.autoRotateMode)
         }
     }
 

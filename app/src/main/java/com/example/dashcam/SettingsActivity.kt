@@ -290,7 +290,7 @@ class SettingsActivity : AppCompatActivity() {
             val p = findPreference<ListPreference>("auto_rotate_mode") ?: return
             p.summary = when {
                 p.value == "leave" || p.value == null ->
-                    "Leave it alone. Or: turn it off when a drive ends (screen back upright), and optionally on while recording"
+                    "Leave it alone. Or: turn it off when recording stops (screen back upright), and optionally on while recording"
                 !AutoRotate.allowed(requireContext()) ->
                     "⚠ ${p.entry}: needs \"Modify system settings\" — choose again, then allow DashCam"
                 else -> "${p.entry} (the screen goes back upright)"
